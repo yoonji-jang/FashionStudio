@@ -1,0 +1,20 @@
+name: zigzag-debug
+
+# 지그재그 검색이 0건이 된 원인 확인용 (12/09). 응답 본문은 저장하지 않고 URL·크기·상품 수만 찍는다.
+on:
+  push:
+    branches: [claude/project-thread-1wk17g]
+    paths: [.github/workflows/zigzag-debug.yml, scripts/zigzag_debug.py]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --group scout
+      - run: uv run playwright install --with-deps chromium
+      - run: uv run python scripts/zigzag_debug.py
